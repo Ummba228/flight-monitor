@@ -1,0 +1,68 @@
+{
+  "database_path": "data/flight_monitor.db",
+  "cache_dir": "cache",
+  "cache_ttl_seconds": 300,
+  "output_dir": "output",
+  "log_file": "logs/flight_monitor.log",
+  "log_level": "INFO",
+  "ourairports_csv_url": "https://davidmegginson.github.io/ourairports-data/airports.csv",
+  "opensky": {
+    "client_id": "",
+    "client_secret": ""
+  },
+  "http": {
+    "timeout_seconds": 15,
+    "max_retries": 3,
+    "backoff_factor": 1.0
+  },
+  "analytics": {
+    "rolling_window": 3,
+    "iqr_multiplier": 1.5,
+    "high_load_threshold": 80
+  },
+  "scheduler": {
+    "interval_minutes": 15
+  },
+  "telegram": {
+    "enabled": false,
+    "bot_token": "",
+    "chat_id": ""
+  },
+  "default_zones": [
+    {
+      "name": "Москва",
+      "lamin": 54.5,
+      "lomin": 36.0,
+      "lamax": 56.8,
+      "lomax": 39.2
+    },
+    {
+      "name": "Казахстан (Астана-Алматы)",
+      "lamin": 42.5,
+      "lomin": 69.0,
+      "lamax": 52.5,
+      "lomax": 78.5
+    },
+    {
+      "name": "Лондон",
+      "lamin": 50.8,
+      "lomin": -1.2,
+      "lamax": 52.2,
+      "lomax": 0.8
+    },
+    {
+      "name": "Франкфурт",
+      "lamin": 49.2,
+      "lomin": 7.5,
+      "lamax": 51.0,
+      "lomax": 10.0
+    },
+    {
+      "name": "Стамбул",
+      "lamin": 40.3,
+      "lomin": 28.0,
+      "lamax": 41.8,
+      "lomax": 30.0
+    }
+  ]
+}
