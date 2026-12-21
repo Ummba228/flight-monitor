@@ -1,0 +1,17 @@
+services:
+  flight-monitor:
+    build: .
+    container_name: flight-monitor
+    restart: unless-stopped
+    environment:
+      - OPENSKY_CLIENT_ID=${OPENSKY_CLIENT_ID:-}
+      - OPENSKY_CLIENT_SECRET=${OPENSKY_CLIENT_SECRET:-}
+      - TELEGRAM_ENABLED=${TELEGRAM_ENABLED:-false}
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN:-}
+      - TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID:-}
+    volumes:
+      - ./data:/app/data
+      - ./cache:/app/cache
+      - ./output:/app/output
+      - ./logs:/app/logs
+      - ./config.json:/app/config.json:ro
